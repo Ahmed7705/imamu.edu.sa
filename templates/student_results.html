@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" style="direction: ltr;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Results - Security Awareness Training</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #5E158A;
+            --primary-light: #7B1FA2;
+            --primary-dark: #4A0A7A;
+            --primary-gradient: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            --success: #10b981;
+            --success-light: #a7f3d0;
+            --danger: #ef4444;
+            --danger-light: #fecaca;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --info: #3b82f6;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --text: #334155;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --card-bg: #ffffff;
+            --success-bg: #ecfdf5;
+            --danger-bg: #fef2f2;
+            --warning-bg: #fffbeb;
+            --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --transition: all 0.2s ease-in-out;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            color: var(--text);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        .main-header {
+            background: var(--primary-gradient);
+            box-shadow: var(--shadow-md);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            direction: ltr;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        
+        .logo i {
+            margin-right: 0.75rem;
+            font-size: 1.5rem;
+        }
+        
+        .header-actions a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+        
+        .header-actions a:hover {
+            opacity: 0.9;
+            text-decoration: none;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem 4rem;
+        }
+        
+        .header-gradient {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 4rem 0 6rem;
+            margin-bottom: -4rem;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+        }
+        
+        .header-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .results-header {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 3rem 2.5rem;
+            margin: -3rem auto 3rem;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+            border: 1px solid var(--border);
+            transform: translateY(-50px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            direction: ltr;
+        }
+        
+        .results-header:hover {
+            transform: translateY(-53px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .results-header h1 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .results-meta {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            color: var(--text-light);
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0,0,0,0.03);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .meta-item i {
+            color: var(--primary);
+            width: 1.25rem;
+            text-align: center;
+        }
+        
+        .feedback-message {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-md);
+            margin: 1.5rem auto 0;
+            max-width: 600px;
+            text-align: left;
+            background: rgba(255,255,255,0.9);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .feedback-message i {
+            font-size: 1.75rem;
+            flex-shrink: 0;
+        }
+        
+        .feedback-message.success i {
+            color: var(--success);
+        }
+        
+        .feedback-message.warning i {
+            color: var(--warning);
+        }
+        
+        .feedback-message.danger i {
+            color: var(--danger);
+        }
+        
+        .feedback-message h4 {
+            margin: 0 0 0.25rem 0;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+        
+        .feedback-message p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+        
+        .score-display {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 1.5rem 0;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .score-percentage {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+        
+        /* .score-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: conic-gradient(
+                var(--success) 0% {{ (percentage * 3.6)|round(1) }}deg,
+                var(--danger) {{ (percentage * 3.6)|round(1) }}deg 360deg
+            );
+            position: relative;
+            margin: 1rem auto 2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        } */
+        
+        .score-circle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .score-circle-inner {
+            width: 130px;
+            height: 130px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 2.25rem;
+            color: var(--primary);
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .score-circle:hover .score-circle-inner {
+            transform: scale(0.98);
+        }
+        
+        .score-fraction {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+        
+        .score-text {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .email-result-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .email-result-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .email-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        .email-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .email-header:hover::before {
+            width: 6px;
+        }
+        
+        .email-header:hover {
+            background: #f1f5f9;
+        }
+        
+        .email-sender {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .email-subject {
+            color: var(--text);
+            margin-top: 0.25rem;
+        }
+        
+        .result-badge {
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .result-badge::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(255,255,255,0.1), rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            transform: translateX(-100%);
+            transition: 0.5s;
+        }
+        
+        .result-badge:hover::after {
+            transform: translateX(100%);
+        }
+        
+        .result-correct {
+            background-color: var(--success-bg);
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        
+        .result-incorrect {
+            background-color: var(--danger-bg);
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+        
+        .result-badge i {
+            font-size: 1.1em;
+        }
+        
+        .email-body {
+            padding: 0 1.5rem;
+            white-space: pre-line;
+            background: #fcfcfc;
+            border-bottom: 1px solid var(--border);
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.8;
+            color: var(--text);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.95rem;
+            border-left: 4px solid transparent;
+        }
+        
+        .email-body.expanded {
+            max-height: 2000px;
+            padding: 1.5rem;
+            border-left-color: var(--primary);
+            background: linear-gradient(to right, rgba(94, 21, 138, 0.02), transparent);
+        }
+        
+        .email-body p {
+            margin: 0 0 1em 0;
+        }
+        
+        .email-body p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .answer-details {
+            padding: 1.5rem;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            border-top: 1px dashed var(--border);
+            direction: ltr;
+            text-align: left;
+        }
+        
+        .answer-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius-md);
+            background: var(--light);
+            border: 1px solid var(--border);
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .answer-detail:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .answer-detail i {
+            font-size: 1.2rem;
+            width: 1.5em;
+            text-align: center;
+        }
+        
+        .correct-answer i {
+            color: var(--success);
+        }
+        
+        .user-answer i {
+            color: var(--danger);
+        }
+        
+        .feedback-tip {
+            flex: 1 1 100%;
+            margin-top: 0.5rem;
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, #fff9e6 0%, #fff5e6 100%);
+            border-left: 4px solid var(--warning);
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            text-align: left;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
+            direction: ltr;
+        }
+        
+        .feedback-tip::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--warning), #ff8c00);
+        }
+        
+        .feedback-tip i {
+            color: var(--warning);
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+        
+        .feedback-tip-content {
+            flex: 1;
+        }
+        
+        .feedback-tip h4 {
+            margin: 0 0 0.25rem 0;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+        
+        .feedback-tip p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 2.5rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin: 2rem 0 0;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(94, 21, 138, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            min-width: 220px;
+            direction: ltr;
+        }
+        
+        .btn-back::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-dark);
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-back:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        .btn-back:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(94, 21, 138, 0.2), 0 4px 6px -2px rgba(94, 21, 138, 0.1);
+            text-decoration: none;
+            color: white;
+        }
+        
+        .btn-back:active {
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem 3rem;
+            }
+            
+            .header-gradient {
+                padding: 2rem 0 3rem;
+            }
+            
+            .results-header {
+                padding: 1.5rem 1.25rem;
+                margin: 0 0.5rem -2rem;
+                border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            }
+            
+            .score-circle {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .score-circle-inner {
+                width: 80px;
+                height: 80px;
+                font-size: 1.25rem;
+            }
+            
+            .score-display {
+                font-size: 2.5rem;
+            }
+            
+            .results-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+                font-size: 0.95rem;
+            }
+            
+            .answer-details {
+                flex-direction: column;
+                gap: 0.75rem;
+                align-items: stretch;
+                padding: 1rem;
+            }
+            
+            .answer-detail {
+                justify-content: space-between;
+            }
+            
+            .email-header {
+                padding: 1rem;
+            }
+            
+            .email-body {
+                padding: 1rem;
+            }
+            
+            .btn-back {
+                width: 100%;
+                justify-content: center;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <a href="{{ url_for('student_dashboard') }}" class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>Security Training</span>
+            </a>
+            
+            <div class="header-actions">
+                <a href="{{ url_for('student_dashboard') }}">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="{{ url_for('logout') }}">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </header>
+    
+    <div class="header-gradient" style="height: 300px;">
+        <div class="container" style="position: relative; z-index: 1;">
+            <h1 style="color: white; font-size: 2.5rem; margin-bottom: 1rem; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                Simulation Results
+            </h1>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; max-width: 700px; margin: 0 auto 2rem;">
+                Review your performance and learn how to better identify potential phishing attempts.
+            </p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="results-header">
+                <div class="score-display" style="text-align: center; margin: 5px 0 10px;">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 3px;">
+                        <div style="font-size: 1.2em; font-weight: 600; color: #2c3e50; line-height: 1;">
+                            {{ score_num }}/{{ total_num }}
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 4px; font-size: 0.75em;">
+                        <div style="color: #27ae60; font-weight: 500;">
+                            <i class="fas fa-check" style="font-size: 0.9em;"></i> {{ score_num }} Correct
+                        </div>
+                        <div style="color: #e74c3c; font-weight: 500;">
+                            <i class="fas fa-times" style="font-size: 0.9em;"></i> {{ total_num - score_num }} Incorrect
+                        </div>
+                    </div>
+                    
+                    <div style="color: #6c757d; font-weight: 500; font-size: 0.75em;">
+                        {{ percentage }}%
+                    </div>
+                </div>
+            
+            <h1>Your Performance Summary</h1>
+            
+            <div class="results-meta">
+                <div class="meta-item">
+                    <i class="far fa-user"></i> 
+                    <span>{{ result.student_name }}</span>
+                </div>
+                <div class="meta-item">
+                    <i class="far fa-calendar-alt"></i> 
+                    <span>{{ formatted_date }}</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-tasks"></i> 
+                    <span>{{ result.total }} Questions</span>
+                </div>
+            </div>
+            
+            <div class="score-text">
+                {% if (result.score / result.total) >= 0.8 %}
+                    <div class="feedback-message success" style="font-size: 0.9em;">
+                        <i class="fas fa-trophy" style="font-size: 1.1em;"></i>
+                        <div>
+                            <h4 style="font-size: 1.1em; margin: 0 0 5px 0;">Excellent Work!</h4>
+                            <p style="margin: 0; font-size: 0.95em;">You have a strong understanding of phishing detection.</p>
+                        </div>
+                    </div>
+                {% elif (result.score / result.total) >= 0.5 %}
+                    <div class="feedback-message warning" style="font-size: 0.2em;">
+                        <i class="fas fa-lightbulb" style="font-size: 1.1em;"></i>
+                        <div>
+                            <h4 style="font-size: 0.2em; margin: 0 0 5px 0;">Good Effort!</h4>
+                            <p style="margin: 0; font-size: 0.95em;">You're on the right track. Review the results to improve.</p>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="feedback-message danger" style="font-size: 0.2em;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 0.2em;"></i>
+                        <div>
+                            <h4 style="font-size: 0.2em; margin: 0 0 5px 0;">Let's Improve!</h4>
+                            <p style="margin: 0; font-size: 0.2em;">Review these results to better identify phishing attempts.</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <h2 style="margin: 3rem 0 1.5rem; color: var(--primary); font-weight: 700; position: relative; display: inline-block; padding-bottom: 0.5rem;">
+            <i class="fas fa-list-check" style="margin-right: 0.75rem;"></i>Question Details
+            <span style="position: absolute; bottom: 0; left: 0; width: 50px; height: 3px; background: var(--primary); border-radius: 3px;"></span>
+        </h2>
+        
+        {% for answer in answers %}
+        <div class="email-result-card">
+            <div class="email-header">
+                <div style="flex: 1; min-width: 0;">
+                    <div class="email-sender">{{ answer.sender }}</div>
+                    <div class="email-subject">{{ answer.subject }}</div>
+                </div>
+                <div class="result-badge {% if answer.is_correct %}result-correct{% else %}result-incorrect{% endif %}">
+                    {% if answer.is_correct %}
+                        <i class="fas fa-check"></i> Correct
+                    {% else %}
+                        <i class="fas fa-times"></i> Incorrect
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="email-body">
+                {{ answer.body }}
+            </div>
+            
+            <div class="answer-details">
+                <div class="answer-detail">
+                    <i class="fas fa-check-circle correct-answer"></i>
+                    <div>
+                        <div style="font-size: 0.8rem; color: var(--text-light);">Correct Answer</div>
+                        <div style="font-weight: 200; color: var(--success); font-size: 0.85em;">{{ 'Phishing' if answer.correct_label == 1 else 'Legitimate' }}</div>
+                    </div>
+                </div>
+                <div class="answer-detail">
+                    <i class="fas fa-user-check user-answer"></i>
+                    <div>
+                        <div style="font-size: 0.8rem; color: var(--text-light);">Your Answer</div>
+                        <div style="font-weight: 200; font-size: 0.85em;" {% if answer.is_correct %}color: var(--success);{% else %}color: var(--danger);{% endif %}">
+                            {{ 'Phishing' if answer.selected_label == 1 else 'Legitimate' }}
+                        </div>
+                    </div>
+                </div>
+                {% if not answer.is_correct %}
+                <div class="feedback-tip">
+                    <i class="fas fa-lightbulb"></i>
+                    <div class="feedback-tip-content">
+                        <h4>Tip for Next Time</h4>
+                        <p>Look for suspicious elements like unexpected senders, urgent language, or requests for sensitive information.</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+        
+        <div style="text-align: center; margin: 3rem 0 2rem;">
+            <a href="{{ url_for('student_dashboard') }}" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle email body visibility
+            const emailHeaders = document.querySelectorAll('.email-header');
+            
+            emailHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const emailBody = this.nextElementSibling;
+                    emailBody.classList.toggle('expanded');
+                    
+                    // Toggle icon
+                    const icon = this.querySelector('.toggle-icon');
+                    if (icon) {
+                        icon.className = emailBody.classList.contains('expanded') ? 
+                            'toggle-icon fas fa-chevron-up' : 'toggle-icon fas fa-chevron-down';
+                    }
+                });
+                
+                // Add toggle icon
+                const icon = document.createElement('i');
+                icon.className = 'toggle-icon fas fa-chevron-down';
+                header.querySelector('.result-badge').prepend(icon);
+            });
+            
+            // Add animation to score circle on scroll into view
+            const observerOptions = {
+                threshold: 0.5
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements with animation classes
+            document.querySelectorAll('.results-header, .email-result-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(el);
+            });
+            
+            // Animate progress bars
+            const progressBars = document.querySelectorAll('.progress-bar-fill');
+            progressBars.forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width + '%';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>

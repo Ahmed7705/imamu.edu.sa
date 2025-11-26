@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Security Awareness Warning</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      max-width: 480px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #7B1FA2;
+      margin-bottom: 16px;
+    }
+
+    p {
+      color: #333;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .highlight {
+      color: #5E158A;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    a.button {
+      display: inline-block;
+      margin-top: 25px;
+      background: #7B1FA2;
+      color: white;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    a.button:hover {
+      background: #5E158A;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>⚠ Security Awareness Notice</h2>
+    <p>
+      You have just accessed a <strong>simulated website</strong> designed to look like a real login page.  
+      This is part of a <strong>Social Engineering Awareness Exercise</strong> to help you recognize and avoid phishing attacks.
+    </p>
+    <p class="highlight">
+      Always check the website address carefully before entering your email or password.
+    </p>
+    <p class="highlight">Think before you click — Stay Cyber Smart 💡</p>
+
+    <a class="button" href="{{ url_for('index') }}">Continue to Training</a>
+  </div>
+</body>
+</html>

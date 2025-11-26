@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Awareness Notice</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #5E158A;
+            --secondary: #7B1FA2;
+            --success: #4CAF50;
+            --danger: #F44336;
+            --warning: #FFC107;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --border: #e9ecef;
+            --text: #2c3e50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f8f9ff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            line-height: 1.6;
+            color: var(--text);
+        }
+        
+        .security-notice {
+            background: white;
+            max-width: 700px;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: fadeIn 0.6s ease;
+        }
+        
+        .notice-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .notice-icon {
+            font-size: 1.8rem;
+            color: var(--warning);
+        }
+        
+        .notice-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .notice-content {
+            padding: 2.5rem;
+        }
+        
+        .notice-message {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+        
+        .security-tip {
+            background: #f8f5ff;
+            border-left: 4px solid var(--primary);
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .security-tip i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+        
+        .btn-continue {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        
+        .btn-continue:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(94, 21, 138, 0.2);
+        }
+        
+        .btn-continue i {
+            margin-left: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-continue:hover i {
+            transform: translateX(3px);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .security-notice {
+                margin: 1rem;
+            }
+            
+            .notice-content {
+                padding: 1.5rem;
+            }
+            
+            .notice-message {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="security-notice">
+        <div class="notice-header">
+            <i class="fas fa-shield-alt notice-icon"></i>
+            <h1 class="notice-title">Security Awareness Notice</h1>
+        </div>
+        <div class="notice-content">
+            <p class="notice-message">
+                You have just accessed a <strong>simulated website</strong> designed to look like a real login page. 
+                This is part of a <strong>Social Engineering Awareness Exercise</strong> to help you recognize and 
+                avoid phishing attacks.
+            </p>
+            
+            <div class="security-tip">
+                <p><i class="fas fa-lightbulb"></i> <strong>Security Tip:</strong> Always check the website address carefully before entering your email or password. Look for the padlock icon and "https://" in the URL.</p>
+            </div>
+            
+            <p style="margin: 1.5rem 0;">
+                <strong>Remember:</strong> Think before you click — Stay Cyber Smart! 💡
+            </p>
+            
+            <a href="{{ url_for('login') }}" class="btn-continue">
+                Continue to Training <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

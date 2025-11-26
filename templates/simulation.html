@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Simulation - Security Awareness Training</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #5E158A;
+            --primary-light: #7B1FA2;
+            --primary-dark: #4A0A7A;
+            --secondary: #6A1B9A;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --text: #212529;
+            --text-light: #6c757d;
+            --text-lighter: #adb5bd;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --border: #dee2e6;
+            --shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.08);
+            --border-radius: 0.5rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        a:hover {
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+
+        /* Header Styles */
+        .main-header {
+            background-color: var(--primary);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+        }
+        
+        .logo:hover {
+            opacity: 0.9;
+        }
+
+        .logo i {
+            margin-right: 0.75rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+        
+        .user-avatar:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .user-name {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem 0 0.5rem;
+        }
+
+        .logout-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.15);
+            font-weight: 500;
+        }
+
+        .logout-btn:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .header-actions a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-actions a:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+            padding: 0 1rem;
+        }
+
+        .simulation-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary);
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            background: rgba(94, 21, 138, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .back-btn:hover {
+            color: white;
+            background: var(--primary);
+            box-shadow: 0 2px 8px rgba(94, 21, 138, 0.3);
+        }
+
+        .back-btn i {
+            margin-right: 0.5rem;
+            font-size: 0.9em;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin: 0 0 0.75rem;
+            line-height: 1.6;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin: 0 auto 2rem;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        .email-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            animation-delay: 0.1s;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .email-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(94, 21, 138, 0.2);
+            border-color: rgba(94, 21, 138, 0.2);
+        }
+        
+        .email-card.highlight {
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 0 4px rgba(94, 21, 138, 0.1);
+        }
+
+        .email-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f8f9fa;
+            transition: background-color 0.2s ease;
+        }
+        
+        .email-card:hover .email-header {
+            background-color: #f1f3f5;
+        }
+
+        .email-sender {
+            font-weight: 500;
+            color: var(--text);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .email-sender:before {
+            content: '\f0e0';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 600;
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+
+        .email-subject {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 0.5rem 0 0;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .email-body {
+            padding: 1.5rem;
+            white-space: pre-line;
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 0.95rem;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            background: white;
+            border-left: 3px solid var(--primary);
+            margin: 0 1.5rem 1.5rem;
+            border-radius: 0 4px 4px 0;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', sans-serif;
+        }
+
+        .email-options {
+            display: flex;
+            gap: 1rem;
+            padding: 1.25rem;
+            border-top: 1px solid var(--border);
+            background-color: #f9f9f9;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            flex-wrap: wrap;
+        }
+
+        .option-label {
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            user-select: none;
+            border: 2px solid #e0e0e0;
+            background: white;
+            flex: 1;
+            justify-content: center;
+            min-width: 160px;
+            margin: 0.25rem 0;
+        }
+        
+        .option-label:hover {
+            background-color: #f1f3f5;
+        }
+
+        .option-radio {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.75rem;
+            position: relative;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            border: 2px solid #CBD5E0;
+            border-radius: 50%;
+            outline: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .option-radio:checked {
+            border-color: var(--primary);
+            background-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(94, 21, 138, 0.2);
+        }
+
+        .option-radio:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0.625rem;
+            height: 0.625rem;
+            background-color: white;
+            border-radius: 50%;
+        }
+
+        .option-radio:checked + .option-text {
+            color: white;
+            font-weight: 600;
+        }
+        
+        .option-radio:checked + .option-text i {
+            color: white !important;
+        }
+        
+        /* Legitimate button */
+        .option-label:has(input[value="0"]) {
+            border-color: var(--success);
+        }
+        
+        .option-label:has(input[value="0"]:checked) {
+            background-color: var(--success);
+        }
+        
+        /* Phishing button */
+        .option-label:has(input[value="1"]) {
+            border-color: var(--danger);
+        }
+        
+        .option-label:has(input[value="1"]:checked) {
+            background-color: var(--danger);
+        }
+        
+        .option-label.checked {
+            background-color: rgba(94, 21, 138, 0.05);
+            border-color: var(--primary);
+        }
+
+        .option-radio:focus {
+            box-shadow: 0 0 0 3px rgba(94, 21, 138, 0.2);
+        }
+
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            min-width: 220px;
+            margin: 2.5rem auto 1rem;
+            padding: 0.875rem 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.3px;
+        }
+
+        .submit-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .submit-btn:hover:before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(94, 21, 138, 0.2);
+            background: var(--primary-dark);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-btn:disabled {
+            background: #e9ecef;
+            color: #adb5bd;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            border: 1px solid #dee2e6;
+        }
+
+        .submit-btn:disabled:hover:before {
+            display: none;
+        }
+
+        .progress-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 2rem auto 2.5rem;
+            text-align: center;
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-text {
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .progress-text strong {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .progress-text strong {
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .progress-fill:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                rgba(255, 255, 255, 0.2) 0%, 
+                rgba(255, 255, 255, 0.4) 50%, 
+                rgba(255, 255, 255, 0.2) 100%);
+            animation: progressShine 2s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-top: auto;
+            border-top: 1px solid var(--border);
+            background-color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem 1rem 2rem;
+            }
+
+            .header-content {
+                padding: 0 1rem;
+            }
+            
+            .email-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+                padding: 1rem;
+            }
+
+            .email-body {
+                margin: 0 1rem 1rem;
+                padding: 1.25rem;
+                font-size: 0.9rem;
+                line-height: 1.7;
+            }
+            
+            .email-options {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 1rem;
+            }
+            
+            .submit-btn {
+                width: 100%;
+                max-width: 100%;
+                margin: 2rem auto 1rem;
+                padding: 0.875rem 1.5rem;
+            }
+
+            .back-btn {
+                position: relative;
+                left: 0;
+                top: 0;
+                transform: none;
+                margin-bottom: 1rem;
+                display: inline-flex;
+                justify-content: center;
+            }
+
+            .page-header {
+                padding: 0 0 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .subtitle {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+            
+            .progress-container {
+                margin: 1.5rem auto 2rem;
+                padding: 1.25rem 1rem;
+            }
+            
+            .progress-text {
+                font-size: 0.9rem;
+                margin-bottom: 0.75rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes highlightPulse {
+            0% { 
+                box-shadow: 0 0 0 0 rgba(94, 21, 138, 0.1);
+                transform: translateY(0);
+            }
+            50% { 
+                box-shadow: 0 0 0 10px rgba(94, 21, 138, 0);
+                transform: translateY(-2px);
+            }
+            100% { 
+                box-shadow: 0 0 0 0 rgba(94, 21, 138, 0);
+                transform: translateY(0);
+            }
+        }
+
+        .highlight {
+            animation: highlightPulse 2s infinite ease-in-out;
+            position: relative;
+            z-index: 5;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <a href="{{ url_for('student_dashboard') }}" class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>Security Training</span>
+            </a>
+            
+            <div class="header-actions">
+                <a href="{{ url_for('student_dashboard') }}" class="dashboard-btn">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                {% if result_id %}
+                <a href="{{ url_for('student_results', result_id=result_id) }}" class="results-btn" style="background-color: #5E158A; color: white; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>View Results</span>
+                </a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <form action="{{ url_for('submit_sim') }}" method="POST" id="simulationForm" class="fade-in">
+            <input type="hidden" name="sim_id" value="{{ sim.sim_id }}">
+            
+            <div class="page-header">
+                <h1>Phishing Awareness Training</h1>
+                <p class="subtitle">Carefully review each email and determine if it's legitimate or a phishing attempt. Your responses will help improve your ability to identify potential security threats.</p>
+                
+                <div class="progress-container">
+                    <div class="progress-text">
+                        <span>Progress</span>
+                        <strong><span id="answered-count">0</span> of {{ emails|length }}</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            {% for email in emails %}
+            <div class="email-card" style="animation-delay: {{ loop.index * 0.1 }}s">
+                <div class="email-header">
+                    <div>
+                        <div class="email-sender"><i class="fas fa-envelope" style="margin-right: 6px; color: var(--primary);"></i> {{ email.sender }}</div>
+                        <div class="email-subject">{{ email.subject }}</div>
+                    </div>
+                </div>
+                
+                <div class="email-body">
+                    {{ email.body }}
+                </div>
+
+                <div class="email-options">
+                    <label class="option-label">
+                        <input type="radio" 
+                               class="option-radio" 
+                               name="email_{{ email.email_id }}" 
+                               value="0"
+                               data-email-id="{{ email.email_id }}">
+                        <span class="option-text">
+                            <i class="fas fa-check-circle" style="color: var(--success); margin-right: 6px;"></i> Legitimate
+                        </span>
+                    </label>
+                    
+                    <label class="option-label">
+                        <input type="radio" 
+                               class="option-radio" 
+                               name="email_{{ email.email_id }}" 
+                               value="1"
+                               data-email-id="{{ email.email_id }}">
+                        <span class="option-text">
+                            <i class="fas fa-exclamation-triangle" style="color: var(--danger); margin-right: 6px;"></i> Phishing
+                        </span>
+                    </label>
+                </div>
+            </div>
+            {% endfor %}
+
+            <div style="text-align: center; margin-top: 2.5rem;">
+                <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                    <i class="fas fa-paper-plane" style="margin-right: 8px;"></i> Submit All Responses
+                </button>
+                <p style="color: var(--text-light); font-size: 0.9rem; margin: 1rem 0 0;">
+                    <i class="fas fa-info-circle" style="opacity: 0.7;"></i> Please review all emails before submitting
+                </p>
+            </div>
+        </form>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>  {{ current_year }} Security Awareness Training. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- Add data attribute for total emails -->
+    <script type="text/javascript">
+        // Store emails count in a data attribute
+        document.body.setAttribute('data-total-emails', '{{ emails|length }}');
+        
+        // Add subtle animation to cards on load
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.email-card').forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+    </script>
+    
+    <!-- Include external JavaScript -->
+    <script src="{{ url_for('static', filename='js/simulation.js') }}"></script>
+</body>
+</html>
+
+
+
+

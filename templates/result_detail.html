@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Result Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 40px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+    h2 {
+      text-align: center;
+      color: #7B1FA2;
+      margin-bottom: 10px;
+    }
+    .meta {
+      text-align: center;
+      color: #555;
+      font-size: 15px;
+      margin-bottom: 25px;
+    }
+    .progress-circle {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: conic-gradient(var(--circle-color) calc(var(--percent)*1%), #ddd 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px auto;
+      transition: background 0.3s ease;
+    }
+    .progress-circle::after {
+      content: attr(data-percent) '%';
+      position: absolute;
+      font-size: 22px;
+      color: var(--circle-color);
+      font-weight: bold;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #7B1FA2;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background: #f9f7fb;
+    }
+    .correct {
+      color: #0a7a29;
+      font-weight: bold;
+    }
+    .wrong {
+      color: #b71c1c;
+      font-weight: bold;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 25px;
+      background: #7B1FA2;
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+    }
+    .back:hover {
+      background: #611885;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Simulation Results</h2>
+    <div class="meta">
+      <strong>{{ r.name }}</strong> — {{ r.title }} <br>
+      Total Emails: {{ r.total }} <br>
+      Date: {{ r.timestamp }}
+    </div>
+
+    <!-- دائرة النسبة -->
+    <div class="progress-circle" id="circle" data-percent="{{ r.score }}" style="--percent: {{ r.score }}; --circle-color: #7B1FA2;"></div>
+
+    <table>
+      <tr>
+        <th>Email Subject</th>
+        <th>Your Choice</th>
+        <th>Correct Answer</th>
+        <th>Status</th>
+      </tr>
+      {% for a in answers %}
+      <tr>
+        <td>{{ a.subject }}</td>
+        <td>{% if a.selected_label == 1 %}Phishing{% elif a.selected_label == 0 %}Legit{% else %}-{% endif %}</td>
+        <td>{% if a.correct_label == 1 %}Phishing{% else %}Legit{% endif %}</td>
+        <td class="{% if a.is_correct %}correct{% else %}wrong{% endif %}">
+          {% if a.is_correct %}✔ Correct{% else %}✖ Wrong{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <div style="text-align:center;">
+      <a href="{{ url_for('student_dashboard') }}" class="back">Back to Dashboard</a>
+    </div>
+  </div>
+
+  <script>
+    // حركة الدائرة وتغيير اللون حسب النتيجة
+    const circle = document.getElementById('circle');
+    const percent = parseInt(circle.dataset.percent);
+    let color = "#7B1FA2"; // purple
+    if (percent < 50) color = "#D32F2F"; // red
+    else if (percent < 75) color = "#FBC02D"; // yellow
+
+    circle.style.setProperty("--circle-color", color);
+    let current = 0;
+    const animate = setInterval(() => {
+      current++;
+      circle.style.setProperty("--percent", current);
+      circle.setAttribute("data-percent", current);
+      if (current >= percent) clearInterval(animate);
+    }, 15);
+  </script>
+</body>
+</html>
